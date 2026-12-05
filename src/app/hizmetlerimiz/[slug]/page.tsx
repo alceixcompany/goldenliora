@@ -86,6 +86,50 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     notFound();
   }
 
+  // SEO: Service + BreadcrumbList şeması (yalnız sitede yazan bilgilerle, görünmez) (ALCEIX)
+  const serviceUrl = 'https://goldenliora.com/hizmetlerimiz/' + slug;
+  const serviceJsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.title,
+      serviceType: service.title,
+      description: service.description,
+      url: serviceUrl,
+      areaServed: { '@type': 'Place', name: 'Eyüpsultan, İstanbul' },
+      provider: {
+        '@type': 'BeautySalon',
+        name: 'Golden Liora',
+        url: 'https://goldenliora.com',
+        telephone: '+905019472856',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Yeşilpınar Mah. Girne Cad. No:18',
+          addressLocality: 'Eyüpsultan',
+          addressRegion: 'İstanbul',
+          addressCountry: 'TR',
+        },
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: service.title,
+        itemListElement: service.items.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: item },
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://goldenliora.com' },
+        { '@type': 'ListItem', position: 2, name: 'Hizmetlerimiz', item: 'https://goldenliora.com/hizmetlerimiz' },
+        { '@type': 'ListItem', position: 3, name: service.title, item: serviceUrl },
+      ],
+    },
+  ];
+
   return (
     <div className="page-flow min-h-screen bg-[var(--lale-emerald-deep)]">
       <PageHero
@@ -132,6 +176,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd).replace(/</g, '\\u003c') }}
+      />
     </div>
   );
 }
