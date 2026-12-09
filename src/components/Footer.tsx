@@ -126,7 +126,7 @@ const Footer = () => {
               <a
                 href="https://www.alceix.com/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="nofollow noopener"
                 className="transition-colors hover:text-[var(--lale-gold)]"
               >
                 Hakları Alceix tarafından saklıdır
