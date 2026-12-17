@@ -38,11 +38,12 @@ const WhyChooseUs = () => {
           <div>
             <div className="mb-7 h-px w-28 bg-[linear-gradient(90deg,var(--lale-gold),transparent)]" />
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--lale-gold)]">
-              Golden Liora Deneyimi
+              Eyüpsultan Güzellik Merkezi
             </p>
-            <h2 className="max-w-2xl font-serif text-3xl font-normal leading-tight text-[var(--dream-dark)] sm:text-4xl lg:text-5xl">
+            {/* SEO: ana sayfanın tek H1 başlığı (görünüm aynı) (ALCEIX) */}
+            <h1 className="max-w-2xl font-serif text-3xl font-normal leading-tight text-[var(--dream-dark)] sm:text-4xl lg:text-5xl">
               Kendinizi iyi hissettiren bakım, doğru atmosferle başlar.
-            </h2>
+            </h1>
             <p className="mt-5 max-w-xl text-base leading-8 text-[var(--dream-text)]">
               Golden Liora&apos;da her randevu; temiz hazırlık, kişiye özel yönlendirme
               ve sakin bir salon akışıyla planlanır. Amacımız parlak ama doğal, bakımlı
